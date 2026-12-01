@@ -1,0 +1,232 @@
+.nh-rev {
+  --nh-green: #45634a;
+  --nh-deep: #263d2d;
+  --nh-soft: #dce7d9;
+  --nh-cream: #eee4d6;
+  --nh-paper: #f6f0e6;
+  --nh-coral: #f0a088;
+  --nh-coral-deep: #a95038;
+  --nh-ink: #26362b;
+  --nh-muted: #46564a;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  color: var(--nh-ink);
+  background: var(--nh-paper);
+  line-height: 1.65;
+}
+
+.nh-rev *,
+.nh-rev *::before,
+.nh-rev *::after {
+  box-sizing: border-box;
+}
+
+.nh-rev__wrap {
+  width: min(1080px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.nh-rev__hero {
+  padding: clamp(46px, 7vw, 82px) 0 clamp(26px, 4vw, 42px);
+  text-align: center;
+  background: linear-gradient(180deg, #fff 0%, var(--nh-paper) 100%);
+}
+
+.nh-rev__eyebrow {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--nh-green);
+  background: rgba(69, 99, 74, 0.08);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.nh-rev__hero h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.12;
+  margin: 18px 0 14px;
+  color: var(--nh-green);
+  font-weight: 700;
+}
+
+.nh-rev__hero h1 em {
+  font-style: normal;
+  color: var(--nh-coral-deep);
+}
+
+.nh-rev__hero p {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 18px;
+  color: var(--nh-muted);
+}
+
+.nh-rev__summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.nh-rev__stat {
+  min-width: 150px;
+  padding: 16px 24px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 6px 22px rgba(38, 61, 45, 0.08);
+  text-align: center;
+}
+
+.nh-rev__stat b {
+  display: block;
+  font-size: 26px;
+  color: var(--nh-green);
+}
+
+.nh-rev__stat span {
+  font-size: 13px;
+  color: var(--nh-muted);
+}
+
+.nh-rev__section {
+  padding: clamp(34px, 5vw, 56px) 0 clamp(46px, 6vw, 70px);
+}
+
+.nh-rev__section h2 {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: clamp(24px, 3.4vw, 34px);
+  color: var(--nh-green);
+}
+
+.nh-rev__section > .nh-rev__wrap > p {
+  margin: 0 0 30px;
+  text-align: center;
+  color: var(--nh-muted);
+}
+
+.nh-rev__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.nh-rev__card {
+  padding: 26px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 34px rgba(38, 61, 45, 0.09);
+}
+
+.nh-rev__card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.nh-rev__who strong {
+  display: block;
+  color: var(--nh-deep);
+  font-size: 17px;
+}
+
+.nh-rev__who span {
+  font-size: 13px;
+  color: var(--nh-muted);
+}
+
+.nh-rev__stars {
+  display: inline-flex;
+  gap: 3px;
+  color: var(--nh-coral-deep);
+}
+
+.nh-rev__card p {
+  margin: 0;
+  color: var(--nh-ink);
+  font-size: 15px;
+}
+
+.nh-rev__empty {
+  padding: clamp(34px, 5vw, 56px) clamp(22px, 4vw, 46px);
+  border: 2px dashed rgba(69, 99, 74, 0.35);
+  border-radius: 22px;
+  background: #fff;
+  text-align: center;
+}
+
+.nh-rev__empty-icon {
+  display: inline-grid;
+  width: 68px;
+  height: 68px;
+  place-items: center;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: var(--nh-soft);
+  color: var(--nh-green);
+}
+
+.nh-rev__empty h2 {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 3.4vw, 32px);
+  color: var(--nh-green);
+}
+
+.nh-rev__empty p {
+  max-width: 520px;
+  margin: 0 auto 24px;
+  color: var(--nh-muted);
+  font-size: 16px;
+}
+
+.nh-rev__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.nh-rev__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border: 2px solid var(--nh-green);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--nh-green);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.nh-rev__btn:hover,
+.nh-rev__btn:focus-visible {
+  background: var(--nh-green);
+  color: #fff;
+}
+
+.nh-rev__note {
+  margin: 22px auto 0;
+  max-width: 520px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--nh-muted);
+}
+
+.nh-rev :focus-visible {
+  outline: 3px solid var(--nh-coral);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nh-rev__btn {
+    transition: none;
+  }
+}
