@@ -56,7 +56,7 @@ function Index() {
                   Book your free 30-minute clarity call <ArrowRight size={18} aria-hidden="true" />
                 </a>
                 <a className="nh-home__button nh-home__button--outline" href="/services">
-                  View programme details <ArrowRight size={16} aria-hidden="true" />
+                  Explore the six-month journey <ArrowRight size={16} aria-hidden="true" />
                 </a>
               </div>
             </div>
