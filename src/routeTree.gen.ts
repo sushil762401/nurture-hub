@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as OurServicesRouteImport } from './routes/our-services'
+import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as CountryServicesRouteImport } from './routes/$country.services'
 import { Route as CategoryReadingRoomRouteImport } from './routes/category_.reading-room'
@@ -37,6 +38,11 @@ const OurServicesRoute = OurServicesRouteImport.update({
   path: '/our-services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReviewsRoute = ReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
@@ -58,6 +64,7 @@ export interface FileRoutesByFullPath {
   '/about-us': typeof AboutUsRoute
   '/contact': typeof ContactRoute
   '/our-services': typeof OurServicesRoute
+  '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
   '/$country/services': typeof CountryServicesRoute
   '/category/reading-room': typeof CategoryReadingRoomRoute
@@ -67,6 +74,7 @@ export interface FileRoutesByTo {
   '/about-us': typeof AboutUsRoute
   '/contact': typeof ContactRoute
   '/our-services': typeof OurServicesRoute
+  '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
   '/$country/services': typeof CountryServicesRoute
   '/category/reading-room': typeof CategoryReadingRoomRoute
@@ -77,6 +85,7 @@ export interface FileRoutesById {
   '/about-us': typeof AboutUsRoute
   '/contact': typeof ContactRoute
   '/our-services': typeof OurServicesRoute
+  '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
   '/$country/services': typeof CountryServicesRoute
   '/category_/reading-room': typeof CategoryReadingRoomRoute
@@ -88,6 +97,7 @@ export interface FileRouteTypes {
     | '/about-us'
     | '/contact'
     | '/our-services'
+    | '/reviews'
     | '/services'
     | '/$country/services'
     | '/category/reading-room'
@@ -97,6 +107,7 @@ export interface FileRouteTypes {
     | '/about-us'
     | '/contact'
     | '/our-services'
+    | '/reviews'
     | '/services'
     | '/$country/services'
     | '/category/reading-room'
@@ -106,6 +117,7 @@ export interface FileRouteTypes {
     | '/about-us'
     | '/contact'
     | '/our-services'
+    | '/reviews'
     | '/services'
     | '/$country/services'
     | '/category_/reading-room'
@@ -116,6 +128,7 @@ export interface RootRouteChildren {
   AboutUsRoute: typeof AboutUsRoute
   ContactRoute: typeof ContactRoute
   OurServicesRoute: typeof OurServicesRoute
+  ReviewsRoute: typeof ReviewsRoute
   ServicesRoute: typeof ServicesRoute
   CountryServicesRoute: typeof CountryServicesRoute
   CategoryReadingRoomRoute: typeof CategoryReadingRoomRoute
@@ -151,6 +164,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OurServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reviews': {
+      id: '/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof ReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services': {
       id: '/services'
       path: '/services'
@@ -180,6 +200,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutUsRoute: AboutUsRoute,
   ContactRoute: ContactRoute,
   OurServicesRoute: OurServicesRoute,
+  ReviewsRoute: ReviewsRoute,
   ServicesRoute: ServicesRoute,
   CountryServicesRoute: CountryServicesRoute,
   CategoryReadingRoomRoute: CategoryReadingRoomRoute,
