@@ -4,6 +4,7 @@ import { SiteFooter, SiteHeader } from "@/components/services/SiteChrome";
 import { WhatsAppCta } from "@/components/WhatsApp";
 import { WHATSAPP_MESSAGES } from "@/lib/whatsapp";
 import { REVIEWS, averageRating, reviewCount, sortedReviews } from "@/lib/reviews";
+import { SITE_URL } from "@/lib/services/countries";
 import reviewsCSS from "../styles/pages/reviews.css?raw";
 
 const BOOKING_URL = "https://calendly.com/sashi-adler92/30min";
@@ -22,6 +23,7 @@ export const Route = createFileRoute("/reviews")({
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
       ],
+      links: [{ rel: "canonical", href: `${SITE_URL}/reviews` }],
     };
   },
   staticData: {
