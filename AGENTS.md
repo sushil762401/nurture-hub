@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- vercel.json caches pages at Vercel's edge for a day and blocks old WordPress paths; keep /services and server-function paths uncached because they depend on the visitor's cookie/country. Why: the Vercel Hobby limits for CDN requests and function runs were being exceeded.
