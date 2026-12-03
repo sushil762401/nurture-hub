@@ -5,6 +5,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import capturedCSS from "../styles/pages/about-us.css?raw";
 import legacyThemeCSS from "../styles/pages/legacy-page-theme.css?raw";
+import { MyStory } from "@/components/MyStory";
 import { SiteFooter, SiteHeader } from "@/components/services/SiteChrome";
 
 export const Route = createFileRoute("/about-us")({
@@ -128,67 +129,7 @@ function Index() {
             </div>
           </div>
         </div>
-        <div className="elementor-element elementor-element-2ac2abe e-con-full e-flex e-con e-parent e-lazyloaded [align-self:var(--align-self)] [order:var(--order)] [overflow:var(--overflow)] [z-index:var(--z-index)]">
-          <div className={"elementor-element elementor-element-41894c8 elementor-widget elementor-widget-heading [&]:text-center [align-self:var(--align-self)] [order:var(--order)]"}>
-            <h2 className="elementor-heading-title elementor-size-default">My Story, My Why</h2>
-          </div>
-          <div className="elementor-element elementor-element-5ff3bc8 e-con-full e-flex e-con [align-self:var(--align-self)] [order:var(--order)] [overflow:var(--overflow)] [z-index:var(--z-index)]">
-            <div className="elementor-element elementor-element-09304cc elementor-widget__width-initial elementor-widget elementor-widget-text-editor [align-self:var(--align-self)] [order:var(--order)]">
-              <p>I wasn’t always the parent I am today.</p>
-              <p>Like many, I believed control meant safety and strictness meant love. I followed the patterns I had grown up with, trusting they were right.</p>
-            </div>
-            <div className="elementor-element elementor-element-74d60c6 e-con-full e-flex e-con [align-self:var(--align-self)] [order:var(--order)] [overflow:var(--overflow)] [z-index:var(--z-index)]">
-              <div className={"elementor-element elementor-element-d6fc078 elementor-widget elementor-widget-image [&]:text-center [align-self:var(--align-self)] [order:var(--order)]"}>
-                <img className={"attachment-full \x73ize-full wp-image-3814 align-middle"} decoding="async" width="612" height="402" src="/site-assets/9939e32d45a868b9.jpg" alt="" srcSet="/site-assets/9939e32d45a868b9.jpg 612w, /site-assets/28882bfbbe6cb00a.jpg 300w" sizes="(max-width: 612px) 100vw, 612px" />
-              </div>
-              <div className="elementor-element elementor-element-eca5337 e-con-full e-flex e-con [align-self:var(--align-self)] [order:var(--order)] [overflow:var(--overflow)] [z-index:var(--z-index)]">
-                <div className="elementor-element elementor-element-6c872a4 elementor-widget__width-initial elementor-widget elementor-widget-heading [align-self:var(--align-self)] [order:var(--order)] [@media(max-width:767px)]:text-center">
-                  <h2 className="elementor-heading-title elementor-size-default">I didn’t have the words, but with time I knew something was missing.  
-      Our connection was slowly fading.”.
-      </h2>
-                </div>
-              </div>
-            </div>
-            <div className="elementor-element elementor-element-ed74868 e-con-full e-flex e-con [align-self:var(--align-self)] [order:var(--order)] [overflow:var(--overflow)] [z-index:var(--z-index)]">
-              <div className={"elementor-element elementor-element-b875483 elementor-widget elementor-widget-image [&]:text-center [align-self:var(--align-self)] [order:var(--order)]"}>
-                <img className={"attachment-full \x73ize-full wp-image-3815 align-middle"} loading="lazy" decoding="async" width="2560" height="1707" src="/site-assets/f6ac1667411bce2d.jpg" alt="" srcSet="/site-assets/f6ac1667411bce2d.jpg 2560w, /site-assets/7cb5d9751e53153d.jpg 300w, /site-assets/ef0475a90a29d301.jpg 1024w, /site-assets/28ed49c8ccd30d48.jpg 768w, /site-assets/b4f8765b6c37476f.jpg 1536w, /site-assets/8463d86fe5bb5a81.jpg 2048w" sizes="(max-width: 2560px) 100vw, 2560px" />
-              </div>
-              <div className="elementor-element elementor-element-d19aae4 e-con-full e-flex e-con [align-self:var(--align-self)] [order:var(--order)] [overflow:var(--overflow)] [z-index:var(--z-index)]">
-                <div className="elementor-element elementor-element-9ba6e2f elementor-widget__width-initial elementor-widget elementor-widget-heading [align-self:var(--align-self)] [order:var(--order)] [@media(max-width:767px)]:text-center">
-                  <h2 className="elementor-heading-title elementor-size-default capitalize">That was my turning point. That discomfort changed everything. </h2>
-                </div>
-                <div className="elementor-element elementor-element-01c4991 elementor-widget__width-initial elementor-widget elementor-widget-text-editor [align-self:var(--align-self)] [order:var(--order)] [@media(max-width:767px)]:text-start">
-                  <p><b>I realized:</b><br />Nothing was wrong with me as a parent.<br />I just needed awareness… and support. I moved from Control to Connection</p>
-                  <p>
-                    <b>I  replaced :</b>
-                  </p>
-                  <ul>
-                    <li>Control with Connection</li>
-                    <li>Fear with Curiosity</li>
-                    <li>Judgement with Understanding</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-            <div className="elementor-element elementor-element-f830fb4 e-con-full e-flex e-con [align-self:var(--align-self)] [order:var(--order)] [overflow:var(--overflow)] [z-index:var(--z-index)]">
-              <div className="elementor-shape elementor-shape-top [direction:ltr] [overflow:hidden]" aria-hidden="true" data-negative="false">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
-                  <path className="elementor-shape-fill" opacity="0.33" d="M473,67.3c-203.9,88.3-263.1-34-320.3,0C66,119.1,0,59.7,0,59.7V0h1000v59.7 c0,0-62.1,26.1-94.9,29.3c-32.8,3.3-62.8-12.3-75.8-22.1C806,49.6,745.3,8.7,694.9,4.7S492.4,59,473,67.3z" />
-                  <path className="elementor-shape-fill" opacity="0.66" d="M734,67.3c-45.5,0-77.2-23.2-129.1-39.1c-28.6-8.7-150.3-10.1-254,39.1 s-91.7-34.4-149.2,0C115.7,118.3,0,39.8,0,39.8V0h1000v36.5c0,0-28.2-18.5-92.1-18.5C810.2,18.1,775.7,67.3,734,67.3z" />
-                  <path className="elementor-shape-fill" d="M766.1,28.9c-200-57.5-266,65.5-395.1,19.5C242,1.8,242,5.4,184.8,20.6C128,35.8,132.3,44.9,89.9,52.5C28.6,63.7,0,0,0,0 h1000c0,0-9.9,40.9-83.6,48.1S829.6,47,766.1,28.9z" />
-                </svg>
-              </div>
-              <div className={"elementor-element elementor-element-460f264 elementor-widget elementor-widget-text-editor [&]:text-center capitalize [align-self:var(--align-self)] [order:var(--order)]"}>
-                <p>
-                  <strong>Today, I help parents experience this shift so that their  children feel</strong>
-                </p>
-                <p>
-                  <strong>safe, seen, and deeply connected</strong>
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <MyStory />
         <div className="elementor-element elementor-element-e23eb39 e-con-full e-flex e-con e-parent e-lazyloaded [align-self:var(--align-self)] [order:var(--order)] [overflow:var(--overflow)] [z-index:var(--z-index)]">
           <div className={"elementor-element elementor-element-9f4062d elementor-widget elementor-widget-heading [&]:text-center [align-self:var(--align-self)] [order:var(--order)]"}>
             <h2 className="elementor-heading-title elementor-size-default">Professional Background</h2>
