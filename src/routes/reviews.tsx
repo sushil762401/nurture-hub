@@ -103,18 +103,14 @@ function ReviewsPage() {
             </div>
           ) : (
             <>
-              <div className="nh-rev__summary">
-                {average !== null && (
+              {average !== null && (
+                <div className="nh-rev__summary">
                   <div className="nh-rev__stat">
                     <b>{average.toFixed(1)}</b>
                     <span>average rating</span>
                   </div>
-                )}
-                <div className="nh-rev__stat">
-                  <b>{total}</b>
-                  <span>{total === 1 ? "review" : "reviews"}</span>
                 </div>
-              </div>
+              )}
               <div className="nh-rev__grid">
                 {reviews.map((review) => (
                   <article className="nh-rev__card" key={review.id}>
