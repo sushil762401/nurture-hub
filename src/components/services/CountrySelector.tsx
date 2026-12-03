@@ -34,8 +34,8 @@ export function CountrySelector({ compact = false }: { compact?: boolean }) {
     <div ref={ref} className={`nh-cs ${compact ? "nh-cs--compact" : ""}`}>
       <style>{css}</style>
       <button type="button" className="nh-cs__btn" aria-haspopup="listbox" aria-expanded={open} aria-label={`Country: ${c.name}. Change country`} onClick={() => setOpen((o) => !o)}>
-        <span aria-hidden>{c.flag}</span>
-        <span className="nh-cs__name">{compact ? c.name : c.code.toUpperCase()}</span>
+        <img className="nh-cs__flag" src={c.flagUrl} alt="" width={20} height={15} />
+        <span className="nh-cs__name">{c.name}</span>
         <span aria-hidden className="nh-cs__caret">▾</span>
       </button>
       {open && (
@@ -43,7 +43,8 @@ export function CountrySelector({ compact = false }: { compact?: boolean }) {
           {COUNTRY_CODES.map((code) => (
             <li key={code}>
               <button type="button" role="option" aria-selected={code === current} className="nh-cs__opt" onClick={() => choose(code)}>
-                <span aria-hidden>{COUNTRIES[code].flag}</span> {COUNTRIES[code].name}
+                <img className="nh-cs__flag nh-cs__flag--lg" src={COUNTRIES[code].flagUrl} alt="" width={24} height={18} />
+                <span>{COUNTRIES[code].name}</span>
               </button>
             </li>
           ))}
