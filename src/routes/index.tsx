@@ -146,38 +146,42 @@ function Index() {
         <section className="nh-home__section nh-home__journey">
           <div className="nh-home__container">
             <div className="nh-home__section-heading">
-              <p className="nh-home__eyebrow">Six months, with support along the way</p>
-              <h2>Learn it. Practise it. Make it part of family life.</h2>
+              <p className="nh-home__eyebrow">
+                Six months of learning - with support every step of the way
+              </p>
+              <h2>Learn it. Practise it. Live it.</h2>
+              <p>12 weeks to learn the framework. Another 12 weeks to live it.</p>
             </div>
             <div className="nh-home__phases">
-              <article className="nh-home__phase">
-                <span className="nh-home__phase-number">01</span>
-                <div>
-                  <p className="nh-home__phase-duration">Weeks 1–12 · Structured programme</p>
-                  <h3>Learn and practise the ABC Framework</h3>
-                  <p>
-                    Weekly one-to-one coaching, guided learning and a workbook help you apply
-                    practical tools to situations that matter to your family.
-                  </p>
-                  <strong>12 weekly coaching calls</strong>
-                </div>
+              <article className="nh-home__phase nh-home__phase--core">
+                <p className="nh-home__phase-duration">WEEKS 1–12 · CORE PROGRAMME</p>
+                <h3>Learn and Practise the ABC Framework</h3>
+                <p className="nh-home__phase-body">
+                  Over 12 weekly one-to-one coaching calls, you learn the ABC Framework - Awareness,
+                  Boundaries, Connection - and apply it directly to your family. Between sessions,
+                  guided learning, a workbook, and WhatsApp support help you turn each idea into real
+                  change at home.
+                </p>
+                <strong className="nh-home__phase-summary">
+                  12 weekly 1:1 coaching calls · ABC tools + workbook · WhatsApp support
+                </strong>
               </article>
-              <article className="nh-home__phase">
-                <span className="nh-home__phase-number">02</span>
-                <div>
-                  <p className="nh-home__phase-duration">Weeks 13–24 · Continued support</p>
-                  <h3>Keep applying the learning at home</h3>
-                  <p>
-                    Reflect on progress, discuss challenges as they arise and strengthen new
-                    responses with continued support within agreed support hours.
-                  </p>
-                  <strong>Support access, not extra scheduled calls</strong>
-                </div>
+              <article className="nh-home__phase nh-home__phase--support">
+                <p className="nh-home__phase-duration">WEEKS 13–24 · ONGOING SUPPORT</p>
+                <h3>Keep Applying What You Learned</h3>
+                <p className="nh-home__phase-body">
+                  After the 12 weeks, support continues as you face real-life situations. Reflect on
+                  progress, talk through challenges as they come up, and strengthen your new
+                  responses - within agreed support hours.
+                </p>
+                <strong className="nh-home__phase-summary">
+                  Support access, not extra scheduled calls
+                </strong>
               </article>
             </div>
             <div className="nh-home__journey-link-wrap">
               <a className="nh-home__button nh-home__button--outline" href="/services">
-                View programme details and fees <ArrowRight size={18} aria-hidden="true" />
+                Explore the six-month journey <ArrowRight size={18} aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -186,11 +190,12 @@ function Index() {
         <section className="nh-home__section nh-home__founder">
           <div className="nh-home__container nh-home__founder-inner">
             <div className="nh-home__founder-copy">
-              <p className="nh-home__eyebrow">A steady, compassionate guide</p>
+              <p className="nh-home__eyebrow">A steady, compassionate companion</p>
               <h2>Hi, I’m Sashi.</h2>
               <p>
                 I support parents in understanding their own patterns and finding practical ways to
-                respond, guide and connect. This work begins with curiosity, not judgement.
+                respond, support and connect. The change begins with you - through curiosity, not
+                judgement.
               </p>
               <p>
                 My approach brings together the ABC Framework and the real situations families face
