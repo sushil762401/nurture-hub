@@ -18,7 +18,7 @@
 .nh-story__swaps li::before { content:""; }
 .nh-story__swaps span { color:var(--g); font-weight:600; }
 .nh-story__swaps span::before { content:"→ "; color:var(--coral); }
-.nh-story__close { max-width:720px; margin:0 auto; text-align:center; padding:48px 24px 0; border-top:1px solid rgba(69,99,74,.2); }
+.nh-story__close { max-width:720px; margin:0 auto; text-align:center; padding:48px 24px 0; border:0; border-top:1px solid rgba(69,99,74,.2); background:none; font-style:normal; }
 .nh-story__close p { font-size:clamp(22px,2.6vw,30px); line-height:1.5; color:var(--deep); margin:0 0 12px; }
 .nh-story__close em { color:var(--g); }
 @media (max-width:767px){
