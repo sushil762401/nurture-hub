@@ -1,5 +1,14 @@
 // Central country + service configuration for the country-specific Services pages.
 
+import flagIn from "flag-icons/flags/4x3/in.svg";
+import flagUs from "flag-icons/flags/4x3/us.svg";
+import flagCa from "flag-icons/flags/4x3/ca.svg";
+import flagNg from "flag-icons/flags/4x3/ng.svg";
+import flagUk from "flag-icons/flags/4x3/gb.svg";
+import flagDe from "flag-icons/flags/4x3/de.svg";
+import flagMy from "flag-icons/flags/4x3/my.svg";
+import flagSg from "flag-icons/flags/4x3/sg.svg";
+
 export const COUNTRY_CODES = ["in", "us", "ca", "ng", "uk", "de", "my", "sg"] as const;
 export type CountryCode = (typeof COUNTRY_CODES)[number];
 export const DEFAULT_COUNTRY: CountryCode = "in";
@@ -29,7 +38,8 @@ export interface Service {
 export interface Country {
   code: CountryCode;
   name: string;
-  flag: string;
+  /** Bundled SVG flag image (emoji flags do not render on every device). */
+  flagUrl: string;
   hreflang: string;
   /** Service offer configured for this country. */
   services: Service[] | null;
@@ -72,14 +82,14 @@ function oneToOneFor(code: CountryCode): Service {
 }
 
 export const COUNTRIES: Record<CountryCode, Country> = {
-  in: { code: "in", name: "India", flag: "🇮🇳", hreflang: "en-IN", services: [oneToOneIndia] },
-  us: { code: "us", name: "United States", flag: "🇺🇸", hreflang: "en-US", services: [oneToOneFor("us")] },
-  ca: { code: "ca", name: "Canada", flag: "🇨🇦", hreflang: "en-CA", services: [oneToOneFor("ca")] },
-  ng: { code: "ng", name: "Nigeria", flag: "🇳🇬", hreflang: "en-NG", services: [oneToOneFor("ng")] },
-  uk: { code: "uk", name: "United Kingdom", flag: "🇬🇧", hreflang: "en-GB", services: [oneToOneFor("uk")] },
-  de: { code: "de", name: "Germany", flag: "🇩🇪", hreflang: "en-DE", services: [oneToOneFor("de")] },
-  my: { code: "my", name: "Malaysia", flag: "🇲🇾", hreflang: "en-MY", services: [oneToOneFor("my")] },
-  sg: { code: "sg", name: "Singapore", flag: "🇸🇬", hreflang: "en-SG", services: [oneToOneFor("sg")] },
+  in: { code: "in", name: "India", flagUrl: flagIn, hreflang: "en-IN", services: [oneToOneIndia] },
+  us: { code: "us", name: "United States", flagUrl: flagUs, hreflang: "en-US", services: [oneToOneFor("us")] },
+  ca: { code: "ca", name: "Canada", flagUrl: flagCa, hreflang: "en-CA", services: [oneToOneFor("ca")] },
+  ng: { code: "ng", name: "Nigeria", flagUrl: flagNg, hreflang: "en-NG", services: [oneToOneFor("ng")] },
+  uk: { code: "uk", name: "United Kingdom", flagUrl: flagUk, hreflang: "en-GB", services: [oneToOneFor("uk")] },
+  de: { code: "de", name: "Germany", flagUrl: flagDe, hreflang: "en-DE", services: [oneToOneFor("de")] },
+  my: { code: "my", name: "Malaysia", flagUrl: flagMy, hreflang: "en-MY", services: [oneToOneFor("my")] },
+  sg: { code: "sg", name: "Singapore", flagUrl: flagSg, hreflang: "en-SG", services: [oneToOneFor("sg")] },
 };
 
 export function isCountryCode(v: unknown): v is CountryCode {
