@@ -104,10 +104,12 @@ function ReviewsPage() {
           ) : (
             <>
               <div className="nh-rev__summary">
-                <div className="nh-rev__stat">
-                  <b>{average?.toFixed(1)}</b>
-                  <span>average rating</span>
-                </div>
+                {average !== null && (
+                  <div className="nh-rev__stat">
+                    <b>{average.toFixed(1)}</b>
+                    <span>average rating</span>
+                  </div>
+                )}
                 <div className="nh-rev__stat">
                   <b>{total}</b>
                   <span>{total === 1 ? "review" : "reviews"}</span>
@@ -120,10 +122,18 @@ function ReviewsPage() {
                       <div className="nh-rev__who">
                         <strong>{review.name}</strong>
                         {review.location ? <span>{review.location}</span> : null}
+                        {review.programme && <span>{review.programme}</span>}
                       </div>
-                      <Stars rating={review.rating} />
+                      {review.rating !== undefined && <Stars rating={review.rating} />}
                     </header>
-                    <p>{review.text}</p>
+                    {review.title && (
+                      <p>
+                        <strong>{review.title}</strong>
+                      </p>
+                    )}
+                    {review.text.split("\n\n").map((paragraph, index) => (
+                      <p key={index}>{paragraph}</p>
+                    ))}
                   </article>
                 ))}
               </div>

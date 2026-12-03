@@ -111,7 +111,7 @@
 
 .nh-rev__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 20px;
 }
 
@@ -137,6 +137,7 @@
 }
 
 .nh-rev__who span {
+  display: block;
   font-size: 13px;
   color: var(--nh-muted);
 }
@@ -151,6 +152,10 @@
   margin: 0;
   color: var(--nh-ink);
   font-size: 15px;
+}
+
+.nh-rev__card p + p {
+  margin-top: 1em;
 }
 
 .nh-rev__empty {

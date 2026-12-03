@@ -15,9 +15,21 @@ const sample: Review[] = [
 ];
 
 describe("reviews page data", () => {
-  it("starts with no reviews published", () => {
-    expect(REVIEWS).toEqual([]);
-    expect(reviewCount()).toBe(0);
+  it("publishes both three-week programme testimonials", () => {
+    expect(REVIEWS).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          name: "Preity",
+          title: "My Journey with Nurture Hub",
+          programme: "It Starts With You – 3-Week Conscious Parenting Programme",
+        }),
+        expect.objectContaining({
+          name: "Shobhana",
+          title: "My Journey of Inner Growth and Conscious Parenting",
+          programme: "It Starts With You – 3-Week Programme",
+        }),
+      ]),
+    );
   });
 
   it("has no average and no star counts while there are no reviews", () => {
@@ -29,6 +41,15 @@ describe("reviews page data", () => {
     expect(reviewCount(sample)).toBe(3);
     expect(averageRating(sample)).toBeCloseTo(4.667, 2);
     expect(ratingCounts(sample)).toEqual({ 1: 0, 2: 0, 3: 0, 4: 1, 5: 2 });
+  });
+
+  it("counts unrated testimonials as reviews and excludes them from rating statistics", () => {
+    const unrated = { id: "d", name: "D", text: "An unrated review." };
+    const mixed = [...sample, unrated];
+    expect(reviewCount(mixed)).toBe(4);
+    expect(averageRating([unrated])).toBeNull();
+    expect(averageRating(mixed)).toBe(averageRating(sample));
+    expect(ratingCounts(mixed)).toEqual(ratingCounts(sample));
   });
 
   it("shows the newest dated review first", () => {
