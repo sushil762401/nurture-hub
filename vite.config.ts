@@ -10,6 +10,27 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  vite: {
+    environments: {
+      client: {
+        build: {
+          rolldownOptions: {
+            output: {
+              codeSplitting: {
+                groups: [
+                  {
+                    // These modules load together on the site's main pages.
+                    name: "site-shared",
+                    test: /[\\/]src[\\/](?:components[\\/]services[\\/](?:SiteChrome|CountrySelector)\.tsx|lib[\\/]services[\\/]countries\.ts)$/,
+                  },
+                ],
+              },
+            },
+          },
+        },
+      },
+    },
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
