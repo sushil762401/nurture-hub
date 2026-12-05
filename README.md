@@ -22,3 +22,6 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+The contact form sends enquiries to Pabbly from the server. Set `PABBLY_CONTACT_WEBHOOK_URL` in
+`.env.local` for local development and in the production project's environment variables before deploying.

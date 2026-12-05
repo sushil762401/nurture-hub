@@ -256,6 +256,30 @@
 .nh-legacy-page--contact textarea.elementor-field { min-height: 130px; }
 .nh-legacy-page--contact .elementor-field::placeholder { color: #59695d; opacity: 1; }
 .nh-legacy-page--contact .elementor-form button { width: 100%; cursor: pointer; }
+.nh-legacy-page--contact .elementor-form button:disabled { cursor: wait; }
+
+.nh-contact-spinner {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nh-legacy-page--contact .elementor-form button {
+    transition: transform 150ms ease-out;
+  }
+  @media (hover: hover) {
+    .nh-legacy-page--contact .elementor-form button:enabled:hover { transform: translateY(-2px); }
+  }
+  .nh-legacy-page--contact .elementor-form button:enabled:active { transform: scale(0.98); }
+  .nh-contact-spinner { animation: nh-contact-spin 0.8s linear infinite; }
+  @keyframes nh-contact-spin { to { transform: rotate(1turn); } }
+}
+
+.nh-contact-status:not(:empty) { margin-top: 1rem; }
 
 @media (max-width: 760px) {
   .nh-legacy-page--about .elementor-element-b9dbd61,
