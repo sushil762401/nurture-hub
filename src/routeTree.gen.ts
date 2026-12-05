@@ -17,6 +17,8 @@ import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as CountryServicesRouteImport } from './routes/$country.services'
 import { Route as CategoryReadingRoomRouteImport } from './routes/category_.reading-room'
+import { Route as ParentingTipsIndexRouteImport } from './routes/parenting-tips.index'
+import { Route as ParentingTipsSlugRouteImport } from './routes/parenting-tips.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +60,16 @@ const CategoryReadingRoomRoute = CategoryReadingRoomRouteImport.update({
   path: '/category/reading-room',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ParentingTipsIndexRoute = ParentingTipsIndexRouteImport.update({
+  id: '/parenting-tips/',
+  path: '/parenting-tips/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParentingTipsSlugRoute = ParentingTipsSlugRouteImport.update({
+  id: '/parenting-tips/$slug',
+  path: '/parenting-tips/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -68,6 +80,8 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/$country/services': typeof CountryServicesRoute
   '/category/reading-room': typeof CategoryReadingRoomRoute
+  '/parenting-tips/$slug': typeof ParentingTipsSlugRoute
+  '/parenting-tips/': typeof ParentingTipsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,6 +92,8 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/$country/services': typeof CountryServicesRoute
   '/category/reading-room': typeof CategoryReadingRoomRoute
+  '/parenting-tips/$slug': typeof ParentingTipsSlugRoute
+  '/parenting-tips': typeof ParentingTipsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,6 +105,8 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/$country/services': typeof CountryServicesRoute
   '/category_/reading-room': typeof CategoryReadingRoomRoute
+  '/parenting-tips/$slug': typeof ParentingTipsSlugRoute
+  '/parenting-tips/': typeof ParentingTipsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +119,8 @@ export interface FileRouteTypes {
     | '/services'
     | '/$country/services'
     | '/category/reading-room'
+    | '/parenting-tips/$slug'
+    | '/parenting-tips/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +131,8 @@ export interface FileRouteTypes {
     | '/services'
     | '/$country/services'
     | '/category/reading-room'
+    | '/parenting-tips/$slug'
+    | '/parenting-tips'
   id:
     | '__root__'
     | '/'
@@ -121,6 +143,8 @@ export interface FileRouteTypes {
     | '/services'
     | '/$country/services'
     | '/category_/reading-room'
+    | '/parenting-tips/$slug'
+    | '/parenting-tips/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -132,6 +156,8 @@ export interface RootRouteChildren {
   ServicesRoute: typeof ServicesRoute
   CountryServicesRoute: typeof CountryServicesRoute
   CategoryReadingRoomRoute: typeof CategoryReadingRoomRoute
+  ParentingTipsSlugRoute: typeof ParentingTipsSlugRoute
+  ParentingTipsIndexRoute: typeof ParentingTipsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -192,6 +218,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CategoryReadingRoomRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/parenting-tips/': {
+      id: '/parenting-tips/'
+      path: '/parenting-tips'
+      fullPath: '/parenting-tips/'
+      preLoaderRoute: typeof ParentingTipsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parenting-tips/$slug': {
+      id: '/parenting-tips/$slug'
+      path: '/parenting-tips/$slug'
+      fullPath: '/parenting-tips/$slug'
+      preLoaderRoute: typeof ParentingTipsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -204,6 +244,8 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesRoute: ServicesRoute,
   CountryServicesRoute: CountryServicesRoute,
   CategoryReadingRoomRoute: CategoryReadingRoomRoute,
+  ParentingTipsSlugRoute: ParentingTipsSlugRoute,
+  ParentingTipsIndexRoute: ParentingTipsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
