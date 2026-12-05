@@ -109,7 +109,7 @@ function Index() {
                       <a href="/contact">Contact</a>
                     </li>
                     <li className="menu-item">
-                      <a href="/reviews">Reviews</a>
+                      <a href="/reviews">Reviews</a></li><li className="menu-item"><a href="/parenting-tips">Parenting Tips</a>
                     </li>
                     <li className="menu-item current-menu-item">
                       <a aria-current="page" href="#">Reading Room</a>
@@ -166,7 +166,7 @@ function ImportedHeader({ menuOpen, onOpenMenu }: { menuOpen: boolean; onOpenMen
                                   <a href="/contact">Contact</a>
                                 </li>
                                 <li className="menu-item" id="menu-item-4172">
-                                  <a href="/reviews">Reviews</a>
+                                  <a href="/reviews">Reviews</a></li><li className="menu-item"><a href="/parenting-tips">Parenting Tips</a>
                                 </li>
                                 <li className="menu-item current-menu-item" id="menu-item-4135">
                                   <a aria-current="page" href="#">Reading Room</a>

@@ -4,7 +4,7 @@ import { CountrySelector } from "./CountrySelector";
 import css from "@/styles/pages/site-chrome.css?raw";
 
 const BOOKING_URL = "https://calendly.com/sashi-adler92/30min";
-type SitePage = "home" | "about" | "services" | "reviews" | "contact";
+type SitePage = "home" | "about" | "services" | "reviews" | "blog" | "contact";
 
 export function SiteHeader({ active }: { active?: SitePage }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -37,6 +37,7 @@ export function SiteHeader({ active }: { active?: SitePage }) {
             <a href="/about-us" aria-current={active === "about" ? "page" : undefined} onClick={() => setMenuOpen(false)}>About</a>
             <a href="/services" aria-current={active === "services" ? "page" : undefined} onClick={() => setMenuOpen(false)}>Services</a>
             <a href="/reviews" aria-current={active === "reviews" ? "page" : undefined} onClick={() => setMenuOpen(false)}>Reviews</a>
+            <a href="/parenting-tips" aria-current={active === "blog" ? "page" : undefined} onClick={() => setMenuOpen(false)}>Parenting Tips</a>
             <a href="/contact" aria-current={active === "contact" ? "page" : undefined} onClick={() => setMenuOpen(false)}>Contact</a>
             <CountrySelector compact />
           </nav>
@@ -66,6 +67,7 @@ export function SiteFooter() {
           <a href="/about-us">About Sashi</a>
           <a href="/services">Services</a>
           <a href="/reviews">Reviews</a>
+          <a href="/parenting-tips">Parenting Tips</a>
           <a href="/contact">Contact</a>
         </nav>
         <div className="nh-site-footer__contact">
