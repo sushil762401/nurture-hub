@@ -103,7 +103,7 @@ export function ServicesPage({ country }: { country: Country }) {
       <section className="nh-program__moments" id="everyday-moments">
         <div className="nh-program__wrap nh-program__moments-grid">
           <div>
-            <p className="nh-program__eyebrow">You love your child</p>
+            <p className="nh-program__eyebrow">From daily struggles to deeper connection</p>
             <h2>Everyday moments that keep happening</h2>
             <p className="nh-program__body">
               Familiar situations can leave you frustrated, guilty or unsure what to try next. If you recognise yourself here, you are not alone.
