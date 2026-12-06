@@ -1,3 +1,5 @@
+import kirthyPhoto from "@/assets/reviews/kirthy-vijakumar.jpg";
+
 // Reviews shown on /reviews.
 // To publish a review, add an entry to REVIEWS below — the page picks it up automatically.
 
@@ -8,6 +10,7 @@ export type Review = {
   name: string;
   title?: string;
   programme?: string;
+  photo?: { src: string; alt: string; width: number; height: number };
   /** Optional place shown under the name, e.g. "Chennai, India". */
   location?: string;
   /** Whole stars from 1 to 5, when supplied by the reviewer. */
@@ -19,6 +22,33 @@ export type Review = {
 };
 
 export const REVIEWS: Review[] = [
+  {
+    id: "kirthy-vijakumar",
+    name: "Kirthy Vijakumar",
+    title: "My Journey with Nurture Hub",
+    programme: "Two-Week Nutritional Coaching Programme",
+    photo: {
+      src: kirthyPhoto,
+      alt: "Two women smiling together on a tree-lined street.",
+      width: 1179,
+      height: 1471,
+    },
+    text: `My journey with madam Sashi began when I decided to attend a two-week nutritional coaching programme with Coach Sashi.
+
+Before joining the programme, I didn’t have much awareness of nutrition or how important it was to make conscious choices about what I eat. I knew that eating healthily was important, but I didn’t fully understand the impact of nutrition on my overall well-being.
+
+Throughout the two weeks, I gained valuable knowledge about nutrition and started looking at food differently. The programme helped me become more conscious of my eating habits, understand the importance of making healthier food choices and pay closer attention to what I consume.
+
+What made this experience meaningful was that the awareness didn’t end when the two-week programme ended. Even until today, I find myself being more conscious about nutrition and the choices I make in my daily life.
+
+It may have been just two weeks of coaching, but the knowledge and awareness I gained have stayed with me. I realised that developing healthier habits starts with understanding what our body needs and making small, conscious changes every day.
+
+I truly appreciate Coach Sashi for sharing her knowledge, guidance and encouragement throughout the programme. Her approach made learning about nutrition more meaningful and helped me see the importance of taking responsibility for my own well-being.
+
+I am grateful to have been part of this journey with Nurture Hub. It was not just a two-week learning experience, but the beginning of a more conscious relationship with food and nutrition.
+
+Thank you, Coach Sashi, for helping me understand that a healthier lifestyle begins with awareness and small steps towards change.`,
+  },
   {
     id: "preity",
     name: "Preity",

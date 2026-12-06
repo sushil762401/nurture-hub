@@ -130,6 +130,14 @@
   margin-bottom: 12px;
 }
 
+.nh-rev__photo {
+  display: block;
+  width: min(100%, 22rem);
+  height: auto;
+  margin: 0 auto 16px;
+  border-radius: 10px;
+}
+
 .nh-rev__who strong {
   display: block;
   color: var(--nh-deep);

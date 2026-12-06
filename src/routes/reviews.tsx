@@ -122,6 +122,9 @@ function ReviewsPage() {
                       </div>
                       {review.rating !== undefined && <Stars rating={review.rating} />}
                     </header>
+                    {review.photo && (
+                      <img className="nh-rev__photo" {...review.photo} loading="lazy" />
+                    )}
                     {review.title && (
                       <p>
                         <strong>{review.title}</strong>
