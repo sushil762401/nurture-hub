@@ -95,7 +95,7 @@ function Index() {
             <h2 className="elementor-heading-title elementor-size-default">Meet Your Coach</h2>
           </div>
           <div className={"elementor-element elementor-element-6d224c6 elementor-widget__width-initial elementor-widget elementor-widget-heading [&]:text-center [align-self:var(--align-self)] [order:var(--order)]"}>
-            <h2 className="elementor-heading-title elementor-size-default">Over 20 years of experience helping families build strong, emotionally connected relationships</h2>
+            <h2 className="elementor-heading-title elementor-size-default">Over 30 years of experience helping families build strong, emotionally connected relationships</h2>
           </div>
         </div>
         <div className="elementor-element elementor-element-b9dbd61 e-con-full e-flex e-con e-parent e-lazyloaded [align-self:var(--align-self)] [order:var(--order)] [overflow:var(--overflow)] [z-index:var(--z-index)]">
@@ -114,7 +114,7 @@ function Index() {
               </ul>
             </div>
             <div className="elementor-element elementor-element-8b718da elementor-widget elementor-widget-text-editor [align-self:var(--align-self)] [order:var(--order)]">
-              <p>With over 20 years of experience working with families and children, I support parents in building strong, emotionally connected relationships. My work across Singapore, Malaysia, and Nepal has helped families grow through understanding behavior, emotions, and conscious parenting.</p>
+              <p>With over 30 years of experience working with families and children, I support parents in building strong, emotionally connected relationships. My work across Singapore, Malaysia, and Nepal has helped families grow through understanding behavior, emotions, and conscious parenting.</p>
               <p>I guide parents to shift from control to connection, helping them respond with calm, clarity, and confidence, so they can raise secure and emotionally strong children.</p>
             </div>
             <div className="elementor-element elementor-element-3854ce4 elementor-widget-mobile__width-initial elementor-mobile-align-center elementor-widget elementor-widget-button [align-self:var(--align-self)] [order:var(--order)] [@media(max-width:767px)]:text-center">
@@ -168,7 +168,7 @@ function Index() {
                 <h2 className="elementor-heading-title elementor-size-default">Experience</h2>
               </div>
               <div className={"elementor-element elementor-element-e9f294a elementor-widget elementor-widget-text-editor [&]:text-center [align-self:var(--align-self)] [order:var(--order)]"}>
-                <p>Over 20 years working with families and children in conscious parenting</p>
+                <p>Over 30 years working with families and children in conscious parenting</p>
               </div>
             </div>
             <div className="elementor-element elementor-element-c920a61 e-con-full e-flex e-con [align-self:var(--align-self)] [order:var(--order)] [overflow:var(--overflow)] [z-index:var(--z-index)]">
