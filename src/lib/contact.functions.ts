@@ -12,7 +12,7 @@ const enquiry = z.object({
 export const sendContactEnquiry = createServerFn({ method: "POST" })
   .validator((form: FormData) => enquiry.parse(Object.fromEntries(form)))
   .handler(async ({ data }) => {
-    const url = process.env.PABBLY_CONTACT_WEBHOOK_URL;
+    const url = process.env["PABBLY_CONTACT_WEBHOOK_URL"];
     if (!url) throw new Error("Contact webhook is not configured.");
 
     const response = await fetch(url, {
