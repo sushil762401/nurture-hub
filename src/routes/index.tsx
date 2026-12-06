@@ -138,7 +138,7 @@ function Index() {
               </article>
             </div>
             <a className="nh-home__under-link" href="/services">
-              See how the six-month journey works <ArrowRight size={16} aria-hidden="true" />
+              Experience the six-month journey <ArrowRight size={16} aria-hidden="true" />
             </a>
           </div>
         </section>
