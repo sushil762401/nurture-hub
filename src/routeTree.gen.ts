@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EventsRouteImport } from './routes/events'
 import { Route as OurServicesRouteImport } from './routes/our-services'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as ServicesRouteImport } from './routes/services'
@@ -33,6 +34,11 @@ const AboutUsRoute = AboutUsRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventsRoute = EventsRouteImport.update({
+  id: '/events',
+  path: '/events',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OurServicesRoute = OurServicesRouteImport.update({
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/contact': typeof ContactRoute
+  '/events': typeof EventsRoute
   '/our-services': typeof OurServicesRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/contact': typeof ContactRoute
+  '/events': typeof EventsRoute
   '/our-services': typeof OurServicesRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
@@ -100,6 +108,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/contact': typeof ContactRoute
+  '/events': typeof EventsRoute
   '/our-services': typeof OurServicesRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
@@ -114,6 +123,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about-us'
     | '/contact'
+    | '/events'
     | '/our-services'
     | '/reviews'
     | '/services'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about-us'
     | '/contact'
+    | '/events'
     | '/our-services'
     | '/reviews'
     | '/services'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about-us'
     | '/contact'
+    | '/events'
     | '/our-services'
     | '/reviews'
     | '/services'
@@ -151,6 +163,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutUsRoute: typeof AboutUsRoute
   ContactRoute: typeof ContactRoute
+  EventsRoute: typeof EventsRoute
   OurServicesRoute: typeof OurServicesRoute
   ReviewsRoute: typeof ReviewsRoute
   ServicesRoute: typeof ServicesRoute
@@ -181,6 +194,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events': {
+      id: '/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof EventsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/our-services': {
@@ -239,6 +259,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutUsRoute: AboutUsRoute,
   ContactRoute: ContactRoute,
+  EventsRoute: EventsRoute,
   OurServicesRoute: OurServicesRoute,
   ReviewsRoute: ReviewsRoute,
   ServicesRoute: ServicesRoute,

@@ -4,7 +4,7 @@ import { ArrowRight, Menu, X } from "lucide-react";
 import { CountrySelector } from "./CountrySelector";
 import css from "@/styles/pages/site-chrome.css?raw";
 
-type SitePage = "home" | "about" | "services" | "reviews" | "blog" | "contact";
+type SitePage = "home" | "about" | "services" | "events" | "reviews" | "blog" | "contact";
 
 export function SiteHeader({ active }: { active?: SitePage }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -36,6 +36,7 @@ export function SiteHeader({ active }: { active?: SitePage }) {
             <a href="/" aria-current={active === "home" ? "page" : undefined} onClick={() => setMenuOpen(false)}>Home</a>
             <a href="/about-us" aria-current={active === "about" ? "page" : undefined} onClick={() => setMenuOpen(false)}>About</a>
             <a href="/services" aria-current={active === "services" ? "page" : undefined} onClick={() => setMenuOpen(false)}>Services</a>
+            <a href="/events" aria-current={active === "events" ? "page" : undefined} onClick={() => setMenuOpen(false)}>Events</a>
             <a href="/reviews" aria-current={active === "reviews" ? "page" : undefined} onClick={() => setMenuOpen(false)}>Reviews</a>
             <a href="/parenting-tips" aria-current={active === "blog" ? "page" : undefined} onClick={() => setMenuOpen(false)}>Parenting Tips</a>
             <a href="/contact" aria-current={active === "contact" ? "page" : undefined} onClick={() => setMenuOpen(false)}>Contact</a>
@@ -66,6 +67,7 @@ export function SiteFooter() {
           <a href="/">Home</a>
           <a href="/about-us">About Sashi</a>
           <a href="/services">Services</a>
+          <a href="/events">Events</a>
           <a href="/reviews">Reviews</a>
           <a href="/parenting-tips">Parenting Tips</a>
           <a href="/contact">Contact</a>
