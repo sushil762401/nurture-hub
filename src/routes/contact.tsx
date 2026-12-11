@@ -107,7 +107,7 @@ function Index() {
                   <h2 className="elementor-heading-title elementor-size-default">
                     <b>Email:</b>
                     <br />
-                    <small>connect@nurturehub-sashi.com</small>
+                    <small>connect@sashi-nurturehub.com</small>
                   </h2>
                 </div>
                 <div className="elementor-element elementor-element-bcc9374 elementor-widget elementor-widget-heading [align-self:var(--align-self)] [order:var(--order)]">

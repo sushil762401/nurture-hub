@@ -207,7 +207,7 @@ export function ServicesPage({ country }: { country: Country }) {
           <p>Book a complimentary 30-minute clarity call to talk about what is happening in your family and whether this journey feels right for you.</p>
           <CallButton />
           <div className="nh-program__contact-links">
-            <a href="mailto:connect@nurturehub-sashi.com">connect@nurturehub-sashi.com</a>
+            <a href="mailto:connect@sashi-nurturehub.com">connect@sashi-nurturehub.com</a>
             <a href="tel:+919173880167">{WHATSAPP_NUMBER_DISPLAY}</a>
             <a href={whatsappLink(WHATSAPP_MESSAGES.discoveryCall)} target="_blank" rel="noreferrer">Message us on WhatsApp</a>
           </div>

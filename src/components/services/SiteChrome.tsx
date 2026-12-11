@@ -72,7 +72,7 @@ export function SiteFooter() {
         </nav>
         <div className="nh-site-footer__contact">
           <strong>Get in touch</strong>
-          <a href="mailto:connect@nurturehub-sashi.com">connect@nurturehub-sashi.com</a>
+          <a href="mailto:connect@sashi-nurturehub.com">connect@sashi-nurturehub.com</a>
           <a href="tel:+919173880167">+91 91738 80167</a>
           <a href={BOOKING_URL} target="_blank" rel="noreferrer">Book a free clarity call</a>
         </div>
