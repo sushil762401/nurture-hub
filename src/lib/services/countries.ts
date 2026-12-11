@@ -14,7 +14,7 @@ export type CountryCode = (typeof COUNTRY_CODES)[number];
 export const DEFAULT_COUNTRY: CountryCode = "in";
 
 export const SITE_URL = "https://nurturehub-sashi.in";
-export const CALENDLY_URL = "https://calendly.com/sashi-adler92/30min";
+export const CALENDLY_URL = "https://calendly.com/connect-sashi-nurturehub/30min";
 
 export interface ServicePrice {
   label: string;

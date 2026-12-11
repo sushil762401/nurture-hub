@@ -1,10 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteFooter, SiteHeader } from "@/components/services/SiteChrome";
-import { SITE_URL } from "@/lib/services/countries";
+import { CALENDLY_URL, SITE_URL } from "@/lib/services/countries";
 import { findPost, formatPostDate } from "@/lib/blog/posts";
 import blogCSS from "../styles/pages/blog.css?raw";
-
-const BOOKING_URL = "https://calendly.com/sashi-adler92/30min";
 
 export const Route = createFileRoute("/parenting-tips/$slug")({
   loader: ({ params }) => {
@@ -72,7 +70,7 @@ function PostPage() {
         </div>
         <div className="nh-post__cta">
           <h2>Ready for a calmer home?</h2>
-          <a className="nh-post__btn" href={BOOKING_URL} target="_blank" rel="noreferrer">Book a free clarity call</a>
+          <a className="nh-post__btn" href={CALENDLY_URL} target="_blank" rel="noreferrer">Book a free clarity call</a>
         </div>
       </article>
       <SiteFooter />

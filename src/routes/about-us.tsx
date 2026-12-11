@@ -1,3 +1,4 @@
+import { CALENDLY_URL } from "@/lib/services/countries";
 import { CountrySelector } from "@/components/services/CountrySelector";
 import { WhatsAppCta } from "@/components/WhatsApp";
 import { WHATSAPP_MESSAGES } from "@/lib/whatsapp";
@@ -118,7 +119,7 @@ function Index() {
               <p>I guide parents to shift from control to connection, helping them respond with calm, clarity, and confidence, so they can raise secure and emotionally strong children.</p>
             </div>
             <div className="elementor-element elementor-element-3854ce4 elementor-widget-mobile__width-initial elementor-mobile-align-center elementor-widget elementor-widget-button [align-self:var(--align-self)] [order:var(--order)] [@media(max-width:767px)]:text-center">
-              <a className={"elementor-button elementor-size-sm [&]:text-center [fill:rgb(255,255,255)]"} href="https://calendly.com/sashi-adler92/30min">
+              <a className={"elementor-button elementor-size-sm [&]:text-center [fill:rgb(255,255,255)]"} href={CALENDLY_URL}>
                 <span className={"elementor-button-content-wrapper flex-row gap-[5px] [&]:justify-center [text-decoration:inherit]"}>
                   <span className="elementor-button-text [text-decoration:inherit]">Book a Free Discovery Call</span>
                 </span>
@@ -203,7 +204,7 @@ function Index() {
             <h2 className="elementor-heading-title elementor-size-default">Supporting Parents Globally through Online Sessions</h2>
           </div>
           <div className="elementor-element elementor-element-6298806 elementor-widget elementor-widget-button [align-self:var(--align-self)] [order:var(--order)]">
-            <a className={"elementor-button elementor-size-sm [&]:text-center [fill:rgb(71,93,71)]"} href="https://calendly.com/sashi-adler92/30min">
+            <a className={"elementor-button elementor-size-sm [&]:text-center [fill:rgb(71,93,71)]"} href={CALENDLY_URL}>
               <span className={"elementor-button-content-wrapper flex-row gap-[5px] [&]:justify-center [text-decoration:inherit]"}>
                 <span className="elementor-button-text [text-decoration:inherit]">Book a 30-Min Free Discovery Call</span>
               </span>

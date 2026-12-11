@@ -1,11 +1,10 @@
+import { CALENDLY_URL } from "@/lib/services/countries";
 import { SiteFooter, SiteHeader } from "@/components/services/SiteChrome";
 import { WhatsAppCta } from "@/components/WhatsApp";
 import { WHATSAPP_MESSAGES } from "@/lib/whatsapp";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import homeCSS from "../styles/pages/home.css?raw";
-
-const bookingUrl = "https://calendly.com/sashi-adler92/30min";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -49,7 +48,7 @@ function Index() {
               <div className="nh-home__hero-actions">
                 <a
                   className="nh-home__button nh-home__button--primary"
-                  href={bookingUrl}
+                  href={CALENDLY_URL}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -234,7 +233,7 @@ function Index() {
             <div className="nh-home__closing-actions">
               <a
                 className="nh-home__button nh-home__button--primary"
-                href={bookingUrl}
+                href={CALENDLY_URL}
                 target="_blank"
                 rel="noreferrer"
               >

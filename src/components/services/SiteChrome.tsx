@@ -1,9 +1,9 @@
+import { CALENDLY_URL } from "@/lib/services/countries";
 import { useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { CountrySelector } from "./CountrySelector";
 import css from "@/styles/pages/site-chrome.css?raw";
 
-const BOOKING_URL = "https://calendly.com/sashi-adler92/30min";
 type SitePage = "home" | "about" | "services" | "reviews" | "blog" | "contact";
 
 export function SiteHeader({ active }: { active?: SitePage }) {
@@ -41,7 +41,7 @@ export function SiteHeader({ active }: { active?: SitePage }) {
             <a href="/contact" aria-current={active === "contact" ? "page" : undefined} onClick={() => setMenuOpen(false)}>Contact</a>
             <CountrySelector compact />
           </nav>
-          <a className="nh-site-header__cta" href={BOOKING_URL} target="_blank" rel="noreferrer">
+          <a className="nh-site-header__cta" href={CALENDLY_URL} target="_blank" rel="noreferrer">
             Book a clarity call <ArrowRight size={16} aria-hidden="true" />
           </a>
         </div>
@@ -74,7 +74,7 @@ export function SiteFooter() {
           <strong>Get in touch</strong>
           <a href="mailto:connect@sashi-nurturehub.com">connect@sashi-nurturehub.com</a>
           <a href="tel:+919173880167">+91 91738 80167</a>
-          <a href={BOOKING_URL} target="_blank" rel="noreferrer">Book a free clarity call</a>
+          <a href={CALENDLY_URL} target="_blank" rel="noreferrer">Book a free clarity call</a>
         </div>
       </div>
       <div className="nh-site-footer__bottom">

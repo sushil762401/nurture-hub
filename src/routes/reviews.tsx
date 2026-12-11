@@ -4,10 +4,8 @@ import { SiteFooter, SiteHeader } from "@/components/services/SiteChrome";
 import { WhatsAppCta } from "@/components/WhatsApp";
 import { WHATSAPP_MESSAGES } from "@/lib/whatsapp";
 import { REVIEWS, averageRating, reviewCount, sortedReviews } from "@/lib/reviews";
-import { SITE_URL } from "@/lib/services/countries";
+import { CALENDLY_URL, SITE_URL } from "@/lib/services/countries";
 import reviewsCSS from "../styles/pages/reviews.css?raw";
-
-const BOOKING_URL = "https://calendly.com/sashi-adler92/30min";
 
 export const Route = createFileRoute("/reviews")({
   head: () => {
@@ -93,7 +91,7 @@ function ReviewsPage() {
               </p>
               <div className="nh-rev__actions">
                 <WhatsAppCta label="Share your experience" message={WHATSAPP_MESSAGES.general} />
-                <a className="nh-rev__btn" href={BOOKING_URL} target="_blank" rel="noreferrer">
+                <a className="nh-rev__btn" href={CALENDLY_URL} target="_blank" rel="noreferrer">
                   Book a discovery call
                 </a>
               </div>
