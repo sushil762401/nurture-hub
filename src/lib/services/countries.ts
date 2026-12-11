@@ -45,15 +45,15 @@ export interface Country {
   services: Service[] | null;
 }
 
-// Six-month journey fees use the existing fixed PPP ratios (never live exchange rates).
+// Fixed six-month programme fees in each country's currency.
 export const PRICING: Record<CountryCode, { currency: string; symbol: string; amount: number }> = {
   in: { currency: "INR", symbol: "₹", amount: 60000 },
-  us: { currency: "USD", symbol: "$", amount: 2990 },
-  ca: { currency: "CAD", symbol: "C$", amount: 3790 },
-  ng: { currency: "NGN", symbol: "₦", amount: 960000 },
-  uk: { currency: "GBP", symbol: "£", amount: 2090 },
+  us: { currency: "USD", symbol: "$", amount: 600 },
+  ca: { currency: "CAD", symbol: "C$", amount: 900 },
+  ng: { currency: "NGN", symbol: "₦", amount: 600000 },
+  uk: { currency: "GBP", symbol: "£", amount: 799 },
   de: { currency: "EUR", symbol: "€", amount: 2190 },
-  my: { currency: "MYR", symbol: "RM", amount: 4290 },
+  my: { currency: "MYR", symbol: "RM", amount: 2999 },
   sg: { currency: "SGD", symbol: "S$", amount: 3090 },
 };
 export function formatPrice(code: CountryCode, amount = PRICING[code].amount): string {

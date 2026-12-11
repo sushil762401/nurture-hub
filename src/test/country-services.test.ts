@@ -15,14 +15,14 @@ describe("country services rules", () => {
   it("shows India's six-month journey fee", () => {
     expect(COUNTRIES.in.services?.[0]?.prices?.map((p) => p.amount)).toEqual(["₹60,000"]);
   });
-  it("shows the configured six-month PPP fee per country, never rupees abroad", () => {
+  it("shows the configured six-month fee in each country's currency", () => {
     const want = {
-      us: "$2,990",
-      ca: "C$3,790",
-      ng: "₦960,000",
-      uk: "£2,090",
+      us: "$600",
+      ca: "C$900",
+      ng: "₦600,000",
+      uk: "£799",
       de: "€2,190",
-      my: "RM4,290",
+      my: "RM2,999",
       sg: "S$3,090",
     } as const;
     for (const [c, v] of Object.entries(want))
