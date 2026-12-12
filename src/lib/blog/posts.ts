@@ -1,3 +1,13 @@
+import type { ReactElement } from "react";
+import fightOrFlight from "./articles/fight-or-flight";
+import paradigmShift from "./articles/paradigm-shift";
+import parentingStyles from "./articles/parenting-styles";
+import smallHabitsStrongerFamilies from "./articles/small-habits-stronger-families";
+import theEmptyBasket from "./articles/the-empty-basket";
+import theInvisibleLimitsWeCreate from "./articles/the-invisible-limits-we-create";
+import thePowerOfGratitude from "./articles/the-power-of-gratitude";
+import theWholeBrainChild from "./articles/the-whole-brain-child";
+import whyChildrenDontListen from "./articles/why-children-dont-listen";
 import calmImg from "@/assets/blog/calm.jpg";
 import connectImg from "@/assets/blog/connect.jpg";
 
@@ -11,10 +21,21 @@ export type Post = {
   readMinutes: number;
   image: string;
   imageAlt: string;
-  body: Block[];
+  subtitle?: string;
+  body: Block[] | ReactElement;
 };
 
 export const POSTS: Post[] = [
+  whyChildrenDontListen,
+  theEmptyBasket,
+  theWholeBrainChild,
+  smallHabitsStrongerFamilies,
+  theInvisibleLimitsWeCreate,
+  parentingStyles,
+  paradigmShift,
+  thePowerOfGratitude,
+  fightOrFlight,
+
   {
     slug: "staying-calm-when-your-child-melts-down",
     title: "How to Stay Calm When Your Child Melts Down",

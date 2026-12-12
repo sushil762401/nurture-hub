@@ -58,15 +58,18 @@ function PostPage() {
       <article className="nh-post">
         <Link to="/parenting-tips" className="nh-post__back">← Parenting Tips</Link>
         <h1>{post.title}</h1>
+        {post.subtitle && <p className="nh-post__subtitle">{post.subtitle}</p>}
         <span className="nh-blog__meta">{formatPostDate(post.date)} · {post.readMinutes} min read · By Sashi</span>
-        <img className="nh-post__cover" src={post.image} alt={post.imageAlt} width="1792" height="1008" />
+        {Array.isArray(post.body) && (
+          <img className="nh-post__cover" src={post.image} alt={post.imageAlt} width="1792" height="1008" />
+        )}
         <div className="nh-post__body">
-          {post.body.map((b, i) =>
+          {Array.isArray(post.body) ? post.body.map((b, i) =>
             "h" in b ? <h2 key={i}>{b.h}</h2>
             : "ul" in b ? <ul key={i}>{b.ul.map((li) => <li key={li}>{li}</li>)}</ul>
             : "quote" in b ? <blockquote key={i}>{b.quote}</blockquote>
             : <p key={i}>{b.p}</p>,
-          )}
+          ) : post.body}
         </div>
         <div className="nh-post__cta">
           <h2>Ready for a calmer home?</h2>
