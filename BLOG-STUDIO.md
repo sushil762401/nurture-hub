@@ -47,17 +47,18 @@ Disclaimer
 This article provides general information only.
 ```
 
-Save as DOCX, up to 10 MB with at most 8 MB of document and numbering XML. The importer reads text locally and uses the site's default cover. Embedded images, styles and link targets are omitted. Tables and nested lists become flat text or list items. Review the previews before publishing. Defaults are Sashi, Parenting Tips, today's India date, 200 words per minute, the first paragraph as an excerpt and a general informational disclaimer.
+Save as DOCX, up to 10 MB with at most 8 MB of document and numbering XML. The importer reads text locally. Embedded images, styles and link targets are omitted. Tables and nested lists become flat text or list items. Review the previews before publishing. Defaults are Sashi, Parenting Tips, today's India date, 200 words per minute, the first paragraph as an excerpt and a general informational disclaimer.
 
 ## Publish and manage
 
 - Drop the file or choose **Browse files**. Edit metadata, takeaways and disclaimer. Check section and FAQ counts. You can remove sections. To change body text or FAQs, edit the Word file and upload it again. Replacing a draft resets your edits.
+- After importing a document, choose **Upload cover image**. Select a JPG, PNG or WebP up to 10 MB, check the centred 16:9 crop and add descriptive alt text. The browser resizes the image to at most 1792 pixels on its longest edge and converts it to JPEG with a white background. Use **Replace cover** to change it or **Remove cover** for the default. Replacing an article at the same URL keeps its existing uploaded cover unless you change it.
 - Choose **Publish article**. The date controls ordering. A future date does not schedule the post. Confirm replacement to reuse a URL, or cancel and change the slug. A different slug creates a separate post.
 - Copy the public link after GitHub confirms the change. Allow Vercel time to build and caches to refresh. Check the deployment and public page separately. If the connection fails, refresh the list and inspect GitHub before retrying.
 - Search **Published articles** and confirm **Delete** to remove an uploaded entry or hide an original. Removing an override also hides the original. Republishing that slug restores visibility. Deletion does not erase Git history. To recover old content, use a reviewed Git revert or restore only that article from history.
 
 ## Maintenance
 
-The only GitHub write target is `src/lib/blog/library.json`. It holds uploaded articles, hidden slugs and a metadata catalog of the bundled originals. When adding original components manually, update the catalog too. The catalog test verifies consistency. The listing, article lookup and `/sitemap.xml` share the resulting visible posts. No manual sitemap edit is needed.
+The article data lives in `src/lib/blog/library.json`. Cover files are published in `public/blog-covers/` alongside the library update in one commit. Unreferenced covers are removed when replacing or deleting an article. The library holds uploaded articles, hidden slugs and a metadata catalog of the bundled originals. When adding original components manually, update the catalog too. The catalog test verifies consistency. The listing, article lookup and `/sitemap.xml` share the resulting visible posts. No manual sitemap edit is needed.
 
 Run `npm test`, `npx tsc --noEmit` and `npm run build`. Exercise changes with mocked GitHub responses or an isolated test repository. Never use production articles for test writes.

@@ -123,3 +123,60 @@ describe("Repository errors", () => {
     await expect(read(settings)).rejects.toThrow("rejected the token");
   });
 });
+
+describe("Cover publishing", () => {
+  const id = "b".repeat(40);
+  const snapshot = {
+    data: library,
+    sha: "a".repeat(40),
+    parent: "c".repeat(40),
+    tree: "d".repeat(40),
+  };
+  const settings = { ...defaults, token: "simulation-only" };
+  afterEach(() => vi.unstubAllGlobals());
+  it("restricts cover references to Git blob identifiers", () => {
+    expect(
+      articleSchema.safeParse({ ...article, cover: { id: "../other", alt: "" } }).success,
+    ).toBe(false);
+  });
+  it("publishes both files on one non-forced ref update and removes the unreferenced cover", async () => {
+    const fetcher = vi.fn(async () => Response.json({ sha: id }));
+    vi.stubGlobal("fetch", fetcher);
+    const result = await commit(settings, snapshot, article.slug, article, {
+      preview: "data:image/jpeg;base64,/9j/",
+      alt: "A family",
+    });
+    expect(result.snapshot.data.uploaded[0]?.cover).toEqual({ id, alt: "A family" });
+    const calls = () =>
+      vi.mocked(fetch).mock.calls.map(([url, init]) => ({
+        url,
+        method: init?.method,
+        body: JSON.parse(String(init?.body)),
+      }));
+    expect(calls()[2]?.body).toMatchObject({
+      base_tree: snapshot.tree,
+      tree: [
+        { path: "src/lib/blog/library.json" },
+        { path: "public/blog-covers/" + id + ".jpg", sha: id },
+      ],
+    });
+    expect(calls()[3]?.body.parents).toEqual([snapshot.parent]);
+    expect(calls()[4]).toMatchObject({ method: "PATCH", body: { force: false } });
+    fetcher.mockClear();
+    await commit(settings, result.snapshot, article.slug);
+    expect(calls()[1]?.body.tree[1]).toMatchObject({
+      path: "public/blog-covers/" + id + ".jpg",
+      sha: null,
+    });
+  });
+  it("keeps a file referenced by another article when removing a cover", async () => {
+    const covered = { ...article, cover: { id, alt: "A family" } };
+    const data = { ...library, uploaded: [covered, { ...covered, slug: "second-post" }] };
+    const fetcher = vi.fn(async () => Response.json({ content: { sha: id }, commit: { sha: id } }));
+    vi.stubGlobal("fetch", fetcher);
+    const result = await commit(settings, { ...snapshot, data }, article.slug, article, null);
+    expect(result.snapshot.data.uploaded[0]?.cover).toBeUndefined();
+    expect(result.snapshot.data.uploaded[1]?.cover?.id).toBe(id);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+});

@@ -1,4 +1,4 @@
-import { library, visible, blocks } from "./library";
+import { library, visible, blocks, coverPath } from "./library";
 import type { ReactElement } from "react";
 import fightOrFlight from "./articles/fight-or-flight";
 import paradigmShift from "./articles/paradigm-shift";
@@ -119,7 +119,7 @@ export const ORIGINALS: Post[] = [
 
 export const POSTS: Post[] = visible(ORIGINALS, library).map((post) =>
   "sections" in post
-    ? { ...post, image: calmImg, imageAlt: "", body: blocks(post) }
+    ? { ...post, image: post.cover ? coverPath(post.cover.id) : calmImg, imageAlt: post.cover?.alt ?? "", body: blocks(post) }
     : post,
 );
 

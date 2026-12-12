@@ -14,7 +14,12 @@ const metadata = z
     readMinutes: z.number().int().positive(),
   })
   .strict();
+export const coverPath = (id: string) => "/blog-covers/" + id + ".jpg";
 export const articleSchema = metadata.extend({
+  cover: z
+    .object({ id: z.string().regex(/^[0-9a-f]{40}$/), alt: z.string().max(250) })
+    .strict()
+    .optional(),
   author: required,
   category: required,
   excerpt: required,
