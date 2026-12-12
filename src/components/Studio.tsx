@@ -321,10 +321,6 @@ A: Choose one change together.
 
 Disclaimer
 Add your preferred disclaimer here.`}</pre>
-                <p>
-                  Only text and lists are imported. The site supplies a cover image. Missing
-                  disclaimers use general informational wording.
-                </p>
               </details>
               {warnings.map((w, i) => (
                 <small key={i}>{w}</small>

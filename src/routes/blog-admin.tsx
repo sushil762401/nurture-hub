@@ -99,9 +99,6 @@ function Gate() {
             <button className="primary" disabled={!ready || busy || !configured}>
               <LockKeyhole size={17} /> {busy ? "Checking…" : "Unlock Studio"}
             </button>
-            <small>
-              This browser-only lock can be bypassed. GitHub controls publishing access.
-            </small>
           </form>
         </main>
       )}
