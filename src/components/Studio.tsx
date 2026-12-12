@@ -110,7 +110,7 @@ export default function Studio({ lock }: { lock: () => void }) {
       const parsed = readDocx(new Uint8Array(await f.arrayBuffer()));
       bump((n) => n + 1);
       select(f.name + " · " + Math.ceil(f.size / 1024) + " KB");
-      chooseCover(undefined);
+      if (draft) chooseCover(undefined);
       set(parsed.article);
       warn(parsed.warnings);
     } catch (e) {
@@ -219,7 +219,7 @@ export default function Studio({ lock }: { lock: () => void }) {
           <button
             disabled={!!busy}
             onClick={() => {
-              if (!draft || confirm("Lock Studio and discard the draft?")) lock();
+              if ((!draft && !cover) || confirm("Lock Studio and discard the draft?")) lock();
             }}
           >
             <LockKeyhole size={16} /> Lock Studio
@@ -276,7 +276,7 @@ export default function Studio({ lock }: { lock: () => void }) {
           className="columns"
           onSubmit={(e) => {
             e.preventDefault();
-            void sync("publish");
+            if (draft) void sync("publish");
           }}
         >
           <div className="stack">
@@ -322,6 +322,82 @@ export default function Studio({ lock }: { lock: () => void }) {
                   Remove document
                 </button>
               )}
+              <div className="stack">
+                <input
+                  type="file"
+                  ref={coverInput}
+                  hidden
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={(e) => {
+                    const image = e.target.files?.[0];
+                    e.target.value = "";
+                    if (image) void uploadCover(image);
+                  }}
+                />
+                <div className="row">
+                  <button type="button" onClick={() => coverInput.current?.click()}>
+                    {cover || savedCover ? "Replace cover" : "Upload cover image"}
+                  </button>
+                  {(cover || savedCover) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        reset();
+                        chooseCover(null);
+                      }}
+                    >
+                      Remove cover
+                    </button>
+                  )}
+                  {cover !== undefined &&
+                    snap.data.uploaded.some((p) => p.slug === draft?.slug && p.cover) && (
+                      <button type="button" onClick={() => chooseCover(undefined)}>
+                        Restore existing cover
+                      </button>
+                    )}
+                </div>
+                <small>
+                  Optional · JPG, PNG or WebP up to 10 MB. A wide 16:9 image works best.
+                </small>
+                {(draft || cover) && (
+                  <>
+                    {savedCover && savedCover.id === missingCover ? (
+                      <small role="status">
+                        Existing cover preview unavailable. If you just published it, refresh after
+                        deployment.
+                      </small>
+                    ) : (
+                      <img
+                        onError={() => {
+                          if (savedCover) markMissing(savedCover.id);
+                        }}
+                        className="cover-preview"
+                        src={
+                          cover?.preview ?? (savedCover ? coverPath(savedCover.id) : defaultCover)
+                        }
+                        alt={cover?.alt || savedCover?.alt || "Cover preview"}
+                      />
+                    )}
+                    {cover ? (
+                      <label>
+                        Image description (alt text)
+                        <input
+                          maxLength={250}
+                          placeholder="Describe the image for screen readers"
+                          value={cover.alt}
+                          onChange={(e) => chooseCover({ ...cover, alt: e.target.value })}
+                        />
+                      </label>
+                    ) : (
+                      <small>
+                        {savedCover
+                          ? "Keeping the existing article cover."
+                          : "Using the default Nurture Hub cover."}
+                      </small>
+                    )}
+                  </>
+                )}
+              </div>
               <details>
                 <summary>How to format your Word document</summary>
                 <p>
@@ -351,87 +427,14 @@ Add your preferred disclaimer here.`}</pre>
               ))}
             </section>
             {draft && (
-              <>
-                <section className="panel stack">
-                  <h2>Cover image</h2>
-                  <small>
-                    Optional · JPG, PNG or WebP up to 10 MB. A wide 16:9 image works best.
-                  </small>
-                  {savedCover && savedCover.id === missingCover ? (
-                    <small role="status">
-                      Existing cover preview unavailable. If you just published it, refresh after
-                      deployment.
-                    </small>
-                  ) : (
-                    <img
-                      onError={() => {
-                        if (savedCover) markMissing(savedCover.id);
-                      }}
-                      className="cover-preview"
-                      src={cover?.preview ?? (savedCover ? coverPath(savedCover.id) : defaultCover)}
-                      alt={cover?.alt || savedCover?.alt || "Cover preview"}
-                    />
-                  )}
-                  <input
-                    type="file"
-                    ref={coverInput}
-                    hidden
-                    accept="image/jpeg,image/png,image/webp"
-                    onChange={(e) => {
-                      const image = e.target.files?.[0];
-                      e.target.value = "";
-                      if (image) void uploadCover(image);
-                    }}
-                  />
-                  <div className="row">
-                    <button type="button" onClick={() => coverInput.current?.click()}>
-                      {cover || savedCover ? "Replace cover" : "Upload cover image"}
-                    </button>
-                    {(cover || savedCover) && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          reset();
-                          chooseCover(null);
-                        }}
-                      >
-                        Remove cover
-                      </button>
-                    )}
-                    {cover !== undefined &&
-                      snap.data.uploaded.some((p) => p.slug === draft.slug && p.cover) && (
-                        <button type="button" onClick={() => chooseCover(undefined)}>
-                          Restore existing cover
-                        </button>
-                      )}
-                  </div>
-                  {cover ? (
-                    <label>
-                      Image description (alt text)
-                      <input
-                        maxLength={250}
-                        placeholder="Describe the image for screen readers"
-                        value={cover.alt}
-                        onChange={(e) => chooseCover({ ...cover, alt: e.target.value })}
-                      />
-                    </label>
-                  ) : (
-                    <small>
-                      {savedCover
-                        ? "Keeping the existing article cover."
-                        : "Using the default Nurture Hub cover."}
-                    </small>
-                  )}
-                </section>
-                <ArticleEditor
-                  key={revision}
-                  a={draft}
-                  set={(a) => {
-                    set(a);
-                    reset();
-                  }}
-                />
-              </>
+              <ArticleEditor
+                key={revision}
+                a={draft}
+                set={(a) => {
+                  set(a);
+                  reset();
+                }}
+              />
             )}
           </div>
           <aside className="panel stack">
