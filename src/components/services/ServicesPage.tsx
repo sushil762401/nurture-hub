@@ -40,8 +40,8 @@ const inclusions = [
     detail: "Support while you practise, reflect and discuss challenges during agreed support hours.",
   },
   {
-    title: "WhatsApp support",
-    detail: "Available 9 a.m.–5 p.m.; target response time is three hours during support hours.",
+    title: "WhatsApp Support",
+    detail: "Monday–Friday, 9 a.m.–5 p.m. Target response: within 3 hours. Weekend and public holiday messages will be answered on the next working day.",
   },
   {
     title: "Workbook and reflection exercises",
@@ -77,7 +77,7 @@ export function ServicesPage({ country }: { country: Country }) {
             <p className="nh-program__eyebrow">A six-month journey for parents of children aged 3–12</p>
             <h1>From Control <span>to Connection</span></h1>
             <p className="nh-program__hero-lead">
-              Understand your reactions, set kind boundaries and build a stronger relationship with your child — starting with you.
+              Understand your reactions, set kind boundaries and build a stronger relationship with your child. <strong>STARTING WITH YOU.</strong>
             </p>
             <div className="nh-program__actions">
               <CallButton />
@@ -92,9 +92,18 @@ export function ServicesPage({ country }: { country: Country }) {
             <small>Six-month programme · {country.name}</small>
             <CallButton label="Book a clarity call" />
             <div className="nh-program__price-details">
-              <span>12 weekly calls</span>
-              <span>Continued support</span>
-              <span>Practical resources</span>
+              <div>
+                <strong>12 Weekly Guided Coaching Sessions</strong>
+                Live online, interactive and practical.
+              </div>
+              <div>
+                <strong>Continued Support</strong>
+                Between sessions for reflection, questions and guidance.
+              </div>
+              <div>
+                <strong>Practical Resources</strong>
+                Worksheets, reflection tools and simple at-home practices.
+              </div>
             </div>
           </aside>
         </div>
@@ -137,8 +146,8 @@ export function ServicesPage({ country }: { country: Country }) {
       <section className="nh-program__timeline" id="programme">
         <div className="nh-program__wrap">
           <header className="nh-program__section-heading nh-program__section-heading--light">
-            <p className="nh-program__eyebrow">Your six-month journey</p>
-            <h2>A structured start, then room to practise</h2>
+            <h2>Guided Learning. Meaningful Practice. Lasting Connection.</h2>
+            <p>A journey of self-awareness, reflection and conscious parenting.</p>
           </header>
           <div className="nh-program__phases">
             <article className="nh-program__phase">
@@ -204,7 +213,7 @@ export function ServicesPage({ country }: { country: Country }) {
         <div className="nh-program__wrap nh-program__closing-inner">
           <p className="nh-program__eyebrow">Your next step</p>
           <h2>Let's begin with a conversation</h2>
-          <p>Book a complimentary 30-minute clarity call to talk about what is happening in your family and whether this journey feels right for you.</p>
+          <p>Book a complimentary 30-minute clarity call to share what is happening in your family and whether this journey feels right for you.</p>
           <CallButton />
           <div className="nh-program__contact-links">
             <a href="mailto:connect@sashi-nurturehub.com">connect@sashi-nurturehub.com</a>

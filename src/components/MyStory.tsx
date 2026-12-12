@@ -35,7 +35,7 @@ export function MyStory() {
         <img className="nh-story__img" src={shiftImg} alt="A mother kneeling at eye level, listening gently to her child" width={1200} height={900} loading="lazy" decoding="async" />
         <div className="nh-story__text">
           <span className="nh-story__step">The shift</span>
-          <p>I realized there was nothing wrong with me as a parent. I just needed more awareness — and the right kind of support.</p>
+          <p>I realized there was nothing wrong with me as a parent. I just needed more awareness and the right kind of support.</p>
           <p className="nh-story__turn">I stopped trying to control and started choosing connection.</p>
           <ul className="nh-story__swaps">
             <li><s>Fear</s> <span>Curiosity</span></li>
@@ -50,13 +50,13 @@ export function MyStory() {
         <div className="nh-story__text">
           <span className="nh-story__step">Today</span>
           <p className="nh-story__lead">Today, I help parents make that same shift.</p>
-          <p>Through the <strong>ABC Framework</strong> — <em>Awareness, Boundaries, Connection</em> — I support parents in building stronger, more peaceful relationships with their children.</p>
+          <p>Through the <strong>ABC Framework</strong> (<em>Awareness, Boundaries, Connection</em>), I support parents in building stronger, more peaceful relationships with their children.</p>
         </div>
       </div>
 
       <blockquote className="nh-story__close">
-        <p>Because when the parent changes, the home changes.</p>
-        <p>And every child deserves to feel <em>safe, seen, and deeply connected.</em></p>
+        <p><strong>When the Parent Changes</strong> The Home Changes.</p>
+        <p>And every child deserves to feel <strong>SAFE. SEEN. DEEPLY CONNECTED.</strong></p>
       </blockquote>
     </section>
   );

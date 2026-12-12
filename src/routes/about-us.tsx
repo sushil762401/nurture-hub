@@ -198,7 +198,7 @@ function Index() {
             <h2 className="elementor-heading-title elementor-size-default">Ready to Begin Your Journey?</h2>
           </div>
           <div className={"elementor-element elementor-element-01ac564 elementor-widget elementor-widget-heading [&]:text-center [align-self:var(--align-self)] [order:var(--order)]"}>
-            <h2 className="elementor-heading-title elementor-size-default">Let's connect gently. Share a little about your family, and let's explore how I can support you.</h2>
+            <h2 className="elementor-heading-title elementor-size-default">Let's connect. Share a little about your family, and let's explore how we can support you.</h2>
           </div>
           <div className={"elementor-element elementor-element-efb2cc2 elementor-widget elementor-widget-heading [&]:text-center [align-self:var(--align-self)] [order:var(--order)]"}>
             <h2 className="elementor-heading-title elementor-size-default">Supporting Parents Globally through Online Sessions</h2>

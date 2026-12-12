@@ -42,8 +42,7 @@ function Index() {
               </h1>
               <p className="nh-home__hero-lead">
                 A six-month journey for parents of children aged 3–12. Understand your reactions,
-                set kind boundaries and build a stronger relationship with your child — starting
-                with you.
+                set kind boundaries and build a stronger relationship with your child. <strong>STARTING WITH YOU.</strong>
               </p>
               <div className="nh-home__hero-actions">
                 <a
@@ -82,7 +81,7 @@ function Index() {
         <section className="nh-home__section nh-home__moments" id="your-moments">
           <div className="nh-home__container nh-home__moments-grid">
             <div className="nh-home__section-intro">
-              <p className="nh-home__eyebrow">You love your child</p>
+              <p className="nh-home__eyebrow">From Daily Struggles to Deeper Connection</p>
               <h2>Some days, the little things feel like a battle.</h2>
               <p>
                 Familiar moments can leave you feeling frustrated, guilty or unsure what to try
@@ -104,7 +103,7 @@ function Index() {
               <p className="nh-home__eyebrow">A practical way forward</p>
               <h2>The ABC Framework</h2>
               <p>
-                Three connected parts of your parenting journey — notice what is happening, guide
+                Notice what is happening, guide
                 with clarity, and reconnect after hard moments.
               </p>
             </div>
@@ -156,8 +155,8 @@ function Index() {
                 <p className="nh-home__phase-duration">WEEKS 1–12 · CORE PROGRAMME</p>
                 <h3>Learn and Practise the ABC Framework</h3>
                 <p className="nh-home__phase-body">
-                  Over 12 weekly one-to-one coaching calls, you learn the ABC Framework - Awareness,
-                  Boundaries, Connection - and apply it directly to your family. Between sessions,
+                  Over 12 weekly one-to-one coaching calls, you learn the ABC Framework (Awareness,
+                  Boundaries, Connection) and apply it directly to your family. Between sessions,
                   guided learning, a workbook, and WhatsApp support help you turn each idea into real
                   change at home.
                 </p>
@@ -193,7 +192,7 @@ function Index() {
               <h2>Hi, I’m Sashi.</h2>
               <p>
                 I support parents in understanding their own patterns and finding practical ways to
-                respond, support and connect. The change begins with you - through curiosity, not
+                respond, support and connect. The change begins with you through curiosity, not
                 judgement.
               </p>
               <p>

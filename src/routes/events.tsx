@@ -73,7 +73,7 @@ function EventsPage() {
           <header className="nh-events__intro">
             <div>
               <h1>Events</h1>
-              <p>Parenting circles and webinars. All times are in India Standard Time (UTC+5:30).</p>
+              <p>Parenting circles and webinars. All timings are in India Standard Time (IST, UTC+5:30).</p>
             </div>
             <a href="#past-webinars">
               Past webinars <ArrowDown size={16} aria-hidden="true" />
