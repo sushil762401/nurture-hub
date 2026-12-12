@@ -1,0 +1,272 @@
+.studio {
+  --ink: #263d2d;
+  --green: #40634b;
+  --line: #d7dfd4;
+  --soft: #eef3eb;
+  min-height: 100svh;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 90% 0, #e2ecdc, transparent 45rem), #f8f4ec;
+  font:
+    16px/1.55 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.studio * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.studio .wrap {
+  width: min(1140px, 93%);
+  margin: auto;
+  padding: 28px 0 70px;
+}
+.studio .gate {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.studio .gate form {
+  width: min(420px, 100%);
+}
+.studio .brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font:
+    bold 24px Georgia,
+    serif;
+}
+.studio header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 22px;
+  margin-bottom: 34px;
+}
+.studio :is(h1, h2, h3, p, fieldset) {
+  margin: 0;
+  padding: 0;
+  border: none;
+  color: inherit;
+}
+.studio :is(h1, h2) {
+  font:
+    normal clamp(27px, 3vw, 33px)/1.15 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+}
+.studio h1 {
+  font-size: clamp(39px, 5vw, 60px);
+}
+.studio h3 {
+  font-size: 18px;
+  font-weight: 650;
+}
+.studio .stack {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.studio .row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.studio .split {
+  justify-content: space-between;
+}
+.studio .row > div {
+  max-width: 100%;
+}
+.studio .columns {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: start;
+  gap: 22px;
+  margin: 28px 0 22px;
+}
+.studio .panel,
+.studio dialog {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: clamp(18px, 3vw, 32px);
+  box-shadow: 0 8px 28px #263d2d08;
+}
+.studio aside {
+  position: sticky;
+  top: 18px;
+}
+.studio dialog {
+  margin: auto;
+  max-height: 90svh;
+  width: min(550px, 95%);
+  color: inherit;
+  overscroll-behavior: contain;
+}
+.studio dialog::backdrop {
+  background: #1e352ad1;
+}
+.studio :is(input:not([type="checkbox"]), textarea) {
+  width: 100%;
+  font: 400 16px/1.5 system-ui;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #9cae9e;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 4px;
+}
+.studio input[type="checkbox"] {
+  accent-color: var(--green);
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+.studio label {
+  font-size: 15px;
+  font-weight: 600;
+}
+.studio .fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.studio .row > input:not([type="checkbox"]) {
+  flex: 1;
+}
+.studio small {
+  display: block;
+  font-size: 14px;
+  color: #536457;
+  font-weight: 400;
+}
+.studio a {
+  color: #375c43;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 14px;
+}
+.studio button {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: white;
+  min-height: 44px;
+  padding: 9px 15px;
+  border-radius: 24px;
+  border: 1px solid #b8c8b6;
+  cursor: pointer;
+}
+.studio button:hover {
+  background: var(--soft);
+}
+.studio button.primary,
+.studio .drop span {
+  background: var(--green);
+  color: white;
+  border: 0;
+  border-radius: 24px;
+  padding: 12px 22px;
+}
+.studio button.primary:hover,
+.studio button.drop:hover span {
+  background: var(--ink);
+}
+.studio button:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+.studio :focus-visible {
+  outline: 3px solid #b45835;
+  outline-offset: 3px;
+}
+.studio .drop {
+  background: #f6f9f3;
+  flex-direction: column;
+  padding: 36px 14px;
+  border: 2px dashed #98b19a;
+  border-radius: 16px;
+}
+.studio .drop strong {
+  font-size: 18px;
+  max-width: 100%;
+}
+.studio .drop span {
+  margin-top: 10px;
+}
+.studio .drop.active {
+  background: #dcebd5;
+}
+.studio .drop > * {
+  pointer-events: none;
+}
+.studio .library article,
+.studio .section-card {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.studio .section-card button,
+.studio details p {
+  margin-top: 10px;
+}
+.studio summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 6px 0;
+}
+.studio pre {
+  white-space: pre-wrap;
+  background: var(--soft);
+  font: inherit;
+  padding: 14px;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+.studio .banner,
+.studio .success {
+  margin-top: 16px;
+  padding: 16px;
+  background: #dfeeda;
+  border-radius: 14px;
+}
+.studio [role="alert"],
+.studio .danger {
+  color: #923b25;
+  background: #fff1eb;
+}
+.studio .spin {
+  animation: studio-spin 0.9s linear infinite;
+}
+@keyframes studio-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio .spin {
+    animation: none;
+  }
+}
+@media (max-width: 840px) {
+  .studio .columns,
+  .studio .fields {
+    grid-template-columns: 1fr;
+  }
+  .studio aside {
+    position: static;
+  }
+  .studio .wrap {
+    padding-top: 16px;
+  }
+  .studio header .row {
+    gap: 6px;
+  }
+  .studio button {
+    padding: 9px 11px;
+  }
+}

@@ -1,3 +1,4 @@
+import { library, visible, blocks } from "./library";
 import type { ReactElement } from "react";
 import fightOrFlight from "./articles/fight-or-flight";
 import paradigmShift from "./articles/paradigm-shift";
@@ -11,7 +12,7 @@ import whyChildrenDontListen from "./articles/why-children-dont-listen";
 import calmImg from "@/assets/blog/calm.jpg";
 import connectImg from "@/assets/blog/connect.jpg";
 
-export type Block = { h: string } | { p: string } | { ul: string[] } | { quote: string };
+export type Block = { h: string } | { p: string } | { ul: string[] } | { ol: string[] } | { quote: string };
 
 export type Post = {
   slug: string;
@@ -21,11 +22,13 @@ export type Post = {
   readMinutes: number;
   image: string;
   imageAlt: string;
+  author?: string;
+  category?: string;
   subtitle?: string;
   body: Block[] | ReactElement;
 };
 
-export const POSTS: Post[] = [
+export const ORIGINALS: Post[] = [
   whyChildrenDontListen,
   theEmptyBasket,
   theWholeBrainChild,
@@ -113,6 +116,12 @@ export const POSTS: Post[] = [
     ],
   },
 ];
+
+export const POSTS: Post[] = visible(ORIGINALS, library).map((post) =>
+  "sections" in post
+    ? { ...post, image: calmImg, imageAlt: "", body: blocks(post) }
+    : post,
+);
 
 export function sortedPosts(list: Post[] = POSTS): Post[] {
   return [...list].sort((a, b) => b.date.localeCompare(a.date));

@@ -25,7 +25,7 @@ export const Route = createFileRoute("/parenting-tips/$slug")({
       links: [{ rel: "canonical", href: `${SITE_URL}/parenting-tips/${params.slug}` }],
       scripts: [{
         type: "application/ld+json",
-        children: JSON.stringify({ "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, datePublished: post.date, description: post.excerpt }),
+        children: JSON.stringify({ "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, datePublished: post.date, description: post.excerpt, author: { "@type": "Person", name: post.author ?? "Sashi" } }).replace(/</g, "\\u003c"),
       }],
     };
   },
@@ -59,14 +59,15 @@ function PostPage() {
         <Link to="/parenting-tips" className="nh-post__back">← Parenting Tips</Link>
         <h1>{post.title}</h1>
         {post.subtitle && <p className="nh-post__subtitle">{post.subtitle}</p>}
-        <span className="nh-blog__meta">{formatPostDate(post.date)} · {post.readMinutes} min read · By Sashi</span>
+        <span className="nh-blog__meta">{formatPostDate(post.date)} · {post.readMinutes} min read · By {post.author ?? "Sashi"}{post.category && " · " + post.category}</span>
         {Array.isArray(post.body) && (
           <img className="nh-post__cover" src={post.image} alt={post.imageAlt} width="1792" height="1008" />
         )}
         <div className="nh-post__body">
           {Array.isArray(post.body) ? post.body.map((b, i) =>
             "h" in b ? <h2 key={i}>{b.h}</h2>
-            : "ul" in b ? <ul key={i}>{b.ul.map((li) => <li key={li}>{li}</li>)}</ul>
+            : "ul" in b ? <ul key={i}>{b.ul.map((li,j) => <li key={j}>{li}</li>)}</ul>
+            : "ol" in b ? <ol key={i}>{b.ol.map((li,j) => <li key={j}>{li}</li>)}</ol>
             : "quote" in b ? <blockquote key={i}>{b.quote}</blockquote>
             : <p key={i}>{b.p}</p>,
           ) : post.body}

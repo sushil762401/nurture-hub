@@ -11,11 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutUsRouteImport } from './routes/about-us'
+import { Route as BlogAdminRouteImport } from './routes/blog-admin'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as OurServicesRouteImport } from './routes/our-services'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as CountryServicesRouteImport } from './routes/$country.services'
 import { Route as CategoryReadingRoomRouteImport } from './routes/category_.reading-room'
 import { Route as ParentingTipsIndexRouteImport } from './routes/parenting-tips.index'
@@ -29,6 +31,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutUsRoute = AboutUsRouteImport.update({
   id: '/about-us',
   path: '/about-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogAdminRoute = BlogAdminRouteImport.update({
+  id: '/blog-admin',
+  path: '/blog-admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -56,6 +63,11 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CountryServicesRoute = CountryServicesRouteImport.update({
   id: '/$country/services',
   path: '/$country/services',
@@ -80,11 +92,13 @@ const ParentingTipsSlugRoute = ParentingTipsSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/blog-admin': typeof BlogAdminRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
   '/our-services': typeof OurServicesRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/$country/services': typeof CountryServicesRoute
   '/category/reading-room': typeof CategoryReadingRoomRoute
   '/parenting-tips/$slug': typeof ParentingTipsSlugRoute
@@ -93,11 +107,13 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/blog-admin': typeof BlogAdminRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
   '/our-services': typeof OurServicesRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/$country/services': typeof CountryServicesRoute
   '/category/reading-room': typeof CategoryReadingRoomRoute
   '/parenting-tips/$slug': typeof ParentingTipsSlugRoute
@@ -107,11 +123,13 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/blog-admin': typeof BlogAdminRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
   '/our-services': typeof OurServicesRoute
   '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/$country/services': typeof CountryServicesRoute
   '/category_/reading-room': typeof CategoryReadingRoomRoute
   '/parenting-tips/$slug': typeof ParentingTipsSlugRoute
@@ -122,11 +140,13 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about-us'
+    | '/blog-admin'
     | '/contact'
     | '/events'
     | '/our-services'
     | '/reviews'
     | '/services'
+    | '/sitemap.xml'
     | '/$country/services'
     | '/category/reading-room'
     | '/parenting-tips/$slug'
@@ -135,11 +155,13 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about-us'
+    | '/blog-admin'
     | '/contact'
     | '/events'
     | '/our-services'
     | '/reviews'
     | '/services'
+    | '/sitemap.xml'
     | '/$country/services'
     | '/category/reading-room'
     | '/parenting-tips/$slug'
@@ -148,11 +170,13 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about-us'
+    | '/blog-admin'
     | '/contact'
     | '/events'
     | '/our-services'
     | '/reviews'
     | '/services'
+    | '/sitemap.xml'
     | '/$country/services'
     | '/category_/reading-room'
     | '/parenting-tips/$slug'
@@ -162,11 +186,13 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutUsRoute: typeof AboutUsRoute
+  BlogAdminRoute: typeof BlogAdminRoute
   ContactRoute: typeof ContactRoute
   EventsRoute: typeof EventsRoute
   OurServicesRoute: typeof OurServicesRoute
   ReviewsRoute: typeof ReviewsRoute
   ServicesRoute: typeof ServicesRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   CountryServicesRoute: typeof CountryServicesRoute
   CategoryReadingRoomRoute: typeof CategoryReadingRoomRoute
   ParentingTipsSlugRoute: typeof ParentingTipsSlugRoute
@@ -187,6 +213,13 @@ declare module '@tanstack/react-router' {
       path: '/about-us'
       fullPath: '/about-us'
       preLoaderRoute: typeof AboutUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog-admin': {
+      id: '/blog-admin'
+      path: '/blog-admin'
+      fullPath: '/blog-admin'
+      preLoaderRoute: typeof BlogAdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -224,6 +257,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$country/services': {
       id: '/$country/services'
       path: '/$country/services'
@@ -258,11 +298,13 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutUsRoute: AboutUsRoute,
+  BlogAdminRoute: BlogAdminRoute,
   ContactRoute: ContactRoute,
   EventsRoute: EventsRoute,
   OurServicesRoute: OurServicesRoute,
   ReviewsRoute: ReviewsRoute,
   ServicesRoute: ServicesRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   CountryServicesRoute: CountryServicesRoute,
   CategoryReadingRoomRoute: CategoryReadingRoomRoute,
   ParentingTipsSlugRoute: ParentingTipsSlugRoute,

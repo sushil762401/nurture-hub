@@ -131,12 +131,13 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const studio = useImportedMatches({ select: matches => matches.at(-1)?.pathname === "/blog-admin" });
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
-      <WhatsAppFloating />
+      {!studio && <WhatsAppFloating />}
     </QueryClientProvider>
   );
 }
